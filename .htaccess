@@ -1,0 +1,11 @@
+# Apache / Hostinger / cPanel only (ignored by Vercel, which uses vercel.json).
+# Clean URL for the Grand E-Commerce Masterclass page:
+#   /learning/grand-e-commerce-masterclass       -> serves the .html file
+#   /learning/grand-e-commerce-masterclass.html  -> 301 to the clean URL
+# Query strings (utm_*, fbclid, gclid) are kept on the redirect.
+RewriteEngine On
+
+RewriteCond %{THE_REQUEST} \s/learning/grand-e-commerce-masterclass\.html[\s?]
+RewriteRule ^learning/grand-e-commerce-masterclass\.html$ /learning/grand-e-commerce-masterclass [R=301,L]
+
+RewriteRule ^learning/grand-e-commerce-masterclass/?$ /learning/grand-e-commerce-masterclass.html [L]
