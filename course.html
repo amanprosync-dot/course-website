@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en-IN" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>document.documentElement.classList.remove("no-js");</script>
+
+  <!-- ===================== SEO =====================
+       Title, description, OG tags, canonical and the Course + FAQPage
+       JSON-LD are filled in per course by js/main.js (initCoursePage).
+       The values below are the fallback before JS runs. Canonical and
+       og:url are added by JS only, so they never conflict.           -->
+  <title>Course | ProSync Edu</title>
+  <meta name="description" content="Practical e-commerce and digital marketing course by ProSync Edu. Lifetime access, certificate and 7-day refund.">
+  <meta name="theme-color" content="#4F46E5">
+  <meta property="og:type" content="product">
+  <meta property="og:site_name" content="ProSync Edu">
+  <meta property="og:title" content="ProSync Edu Course">
+  <meta property="og:description" content="Practical courses by Amar Bedi.">
+  <meta property="og:image" content="https://learning.prosyncedu.com/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ProSync Edu: Amazon, Meta Ads and AI courses">
+  <meta property="og:locale" content="en_IN">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+  <!-- ===================== FONTS & CSS ===================== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- ===================== ANALYTICS PLACEHOLDERS =====================
+       1) META PIXEL — uncomment and replace YOUR_PIXEL_ID
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', 'YOUR_PIXEL_ID');
+    fbq('track', 'PageView');
+  </script>
+
+       2) GOOGLE ANALYTICS 4 — uncomment and replace G-XXXXXXXXXX
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+
+       Every "Enroll Now" click already calls fbq('track','InitiateCheckout')
+       and gtag('event','begin_checkout') automatically (see js/main.js → track()).
+  ====================================================================== -->
+
+  <script src="js/courses-data.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+
+<body data-page="course" class="page-course">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- =================================================================
+       1. ANNOUNCEMENT BAR (dismissible, rotating text + countdown)
+       Messages live in js/courses-data.js → site.announcements
+       ================================================================= -->
+  <div class="announce" id="announce" role="region" aria-label="Current offer" hidden>
+    <div class="container announce__inner">
+      <span class="announce__msg" data-announce-msg>🔥 Launch offer: up to 70% OFF on every course</span>
+      <span class="announce__timer" data-countdown-wrap>⏰ Ends in <span data-countdown="text">--h : --m : --s</span></span>
+      <a class="announce__link" href="courses.html">Grab it →</a>
+    </div>
+    <button class="announce__close" type="button" data-announce-close aria-label="Dismiss announcement"><span data-icon="x"></span></button>
+  </div>
+
+  <!-- =================================================================
+       2. STICKY HEADER + MEGA MENU
+       ================================================================= -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a class="logo" href="index.html" aria-label="ProSync Edu — home">
+        <span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20V4h5.5a4.5 4.5 0 0 1 0 9H8"/><circle cx="17.5" cy="18.5" r="1.8" fill="currentColor" stroke="none"/></svg></span>
+        <span>ProSync Edu<small>by Amar Bedi</small></span>
+      </a>
+
+      <nav class="nav" aria-label="Main">
+        <ul class="nav__list">
+          <li class="has-mega">
+            <button class="nav__link" type="button" id="mega-btn" aria-expanded="false" aria-controls="mega">Courses <span data-icon="chevron-down"></span></button>
+            <div class="mega" id="mega">
+              <div class="mega__grid" id="mega-list"><!-- rendered from courses-data.js --></div>
+              <div class="mega__foot">
+                <span>Not sure where to start? <a data-wa href="https://wa.me/919217529365" target="_blank" rel="noopener"><b>Ask us on WhatsApp</b></a></span>
+                <a class="link-arrow" href="courses.html">View all courses <span data-icon="arrow"></span></a>
+              </div>
+            </div>
+          </li>
+          <li><a class="nav__link" href="index.html#results">Success Stories</a></li>
+          <li><a class="nav__link" href="index.html#mentor">About Amar</a></li>
+          <li><a class="nav__link" href="index.html#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__actions">
+        <a class="header__login" data-login href="https://learn.prosyncedu.com/login">Login</a>
+        <a class="btn btn--primary btn--sm header__cta" href="courses.html">Explore Courses</a>
+        <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span data-icon="menu"></span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile full-screen slide-in nav -->
+  <div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true" inert>
+    <div class="mnav__top">
+      <a class="logo" href="index.html"><span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20V4h5.5a4.5 4.5 0 0 1 0 9H8"/><circle cx="17.5" cy="18.5" r="1.8" fill="currentColor" stroke="none"/></svg></span><span>ProSync Edu</span></a>
+      <button class="burger" type="button" data-mnav-close aria-label="Close menu"><span data-icon="x"></span></button>
+    </div>
+    <div class="mnav__body">
+      <p class="mnav__label">Courses</p>
+      <div class="mnav__courses" id="mnav-courses"></div>
+      <p class="mnav__label">Explore</p>
+      <ul class="mnav__links">
+        <li><a href="courses.html">All Courses <span data-icon="arrow"></span></a></li>
+        <li><a href="index.html#results">Success Stories <span data-icon="arrow"></span></a></li>
+        <li><a href="index.html#mentor">About Amar <span data-icon="arrow"></span></a></li>
+        <li><a href="index.html#faq">FAQ <span data-icon="arrow"></span></a></li>
+        <li><a data-login href="https://learn.prosyncedu.com/login">Login <span data-icon="arrow"></span></a></li>
+      </ul>
+    </div>
+    <div class="mnav__foot">
+      <a class="btn btn--cta btn--lg btn--block" href="courses.html">Explore Courses <span data-icon="arrow"></span></a>
+      <a class="btn btn--ghost btn--block" data-wa href="https://wa.me/919217529365" target="_blank" rel="noopener"><span data-icon="whatsapp"></span> Chat on WhatsApp</a>
+    </div>
+  </div>
+
+
+  <!-- =================================================================
+       COURSE SALES PAGE — everything inside #course-root is rendered
+       from js/courses-data.js using the ?c=<slug> URL parameter.
+       Sections: hero · sticky enroll card · what you'll learn ·
+       for / not for · curriculum · instructor · bonuses · testimonials ·
+       certificate · FAQ · final CTA · related courses
+       ================================================================= -->
+  <main id="main">
+    <div id="course-root">
+      <!-- loading skeleton (replaced instantly by JS) -->
+      <div class="container" style="padding-block:3rem" aria-hidden="true">
+        <div class="skeleton" style="height:20px;width:220px;margin-bottom:1rem"></div>
+        <div class="skeleton" style="height:56px;width:70%;margin-bottom:1rem"></div>
+        <div class="skeleton" style="height:22px;width:55%;margin-bottom:2rem"></div>
+        <div class="skeleton" style="aspect-ratio:16/9;max-width:820px"></div>
+      </div>
+      <noscript><div class="container" style="padding-block:3rem"><p>Please enable JavaScript to view this course, or <a href="https://wa.me/919217529365">message us on WhatsApp</a>.</p></div></noscript>
+    </div>
+  </main>
+
+
+  <!-- =================================================================
+       14. FOOTER
+       ================================================================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a class="logo" href="index.html"><span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20V4h5.5a4.5 4.5 0 0 1 0 9H8"/><circle cx="17.5" cy="18.5" r="1.8" fill="currentColor" stroke="none"/></svg></span><span>ProSync Edu<small>by Amar Bedi</small></span></a>
+          <p>Practical e-commerce and digital marketing courses, taught by practitioners who run real businesses.</p>
+          <div class="socials">
+            <!-- SWAP: your profile URLs -->
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><span data-icon="instagram"></span></a>
+            <a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube"><span data-icon="youtube"></span></a>
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><span data-icon="linkedin"></span></a>
+          </div>
+        </div>
+        <div>
+          <h4>Courses</h4>
+          <ul>
+            <li><a href="course.html?c=meta-ads">Meta Ads Mastery</a></li>
+            <li><a href="course.html?c=amazon-ppc">Amazon Marketing &amp; PPC</a></li>
+            <li><a href="course.html?c=amazon-fba">Amazon FBA Launch Blueprint</a></li>
+            <li><a href="course.html?c=ai-ecommerce">AI Tools for E-commerce</a></li>
+            <li><a href="courses.html">All courses</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <ul>
+            <li><a href="index.html#mentor">About Amar</a></li>
+            <li><a href="index.html#results">Success stories</a></li>
+            <li><a href="index.html#faq">FAQ</a></li>
+            <li><a data-login href="https://learn.prosyncedu.com/login">Student login</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <ul>
+            <!-- SWAP: create these pages (required by Razorpay) -->
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Use</a></li>
+            <li><a href="refund.html">Refund Policy</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul class="footer__contact">
+            <li><span data-icon="whatsapp"></span><a data-wa href="https://wa.me/919217529365" target="_blank" rel="noopener">+91 92175 29365</a></li>
+            <li><span data-icon="mail"></span><a href="mailto:support@prosyncedu.com">support@prosyncedu.com</a></li>
+            <li><span data-icon="globe"></span>New Delhi, India</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© <span data-year>2026</span> ProSync Infotech Pvt. Ltd. All rights reserved.</span>
+        <span>Made with ❤ in New Delhi</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =================================================================
+       15. FLOATING WHATSAPP + MOBILE STICKY BAR + TOAST + MODALS
+       ================================================================= -->
+  <a class="wa-float" data-wa href="https://wa.me/919217529365" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+    <span data-icon="whatsapp"></span><span class="wa-float__tip">Chat with us</span>
+  </a>
+
+  <div class="mbar" id="mbar">
+    <div class="mbar__price"><b>From <span data-min-price>₹1,999</span></b><small>Up to 70% OFF today</small></div>
+    <a class="btn btn--cta" href="courses.html">Explore Courses <span data-icon="arrow"></span></a>
+  </div>
+
+  <div class="toast" id="toast" role="status">
+    <span class="toast__ic"></span>
+    <span class="toast__text"></span>
+    <button class="toast__close" type="button" aria-label="Dismiss notification"><span data-icon="x"></span></button>
+  </div>
+
+  <!-- Video modal (YouTube embed is injected on open) -->
+  <div class="modal" id="video-modal" role="dialog" aria-modal="true" aria-label="Video player" aria-hidden="true" hidden>
+    <div class="modal__backdrop" data-modal-close></div>
+    <div class="modal__dialog">
+      <button class="modal__close" type="button" data-modal-close aria-label="Close video"><span data-icon="x"></span></button>
+      <div class="video-frame"></div>
+    </div>
+  </div>
+
+  <!-- Exit-intent lead capture (desktop only) -->
+  <div class="modal modal--exit" id="exit-modal" role="dialog" aria-modal="true" aria-labelledby="exit-h" aria-hidden="true" hidden>
+    <div class="modal__backdrop" data-modal-close></div>
+    <div class="modal__dialog">
+      <div class="exit-card">
+        <button class="modal__close" type="button" data-modal-close aria-label="Close"><span data-icon="x"></span></button>
+        <div class="exit-card__art">
+          <div class="ebook"><small>FREE PDF</small>Amazon + Meta Ads Starter Kit<small>PROSYNC EDU</small></div>
+          <h3>Wait — take this with you 🎁</h3>
+          <ul>
+            <li><span data-icon="check"></span>The 7-point product research scorecard</li>
+            <li><span data-icon="check"></span>50 proven ad hooks for Indian brands</li>
+            <li><span data-icon="check"></span>Our launch-week PPC checklist</li>
+          </ul>
+        </div>
+        <div class="exit-card__form">
+          <form id="lead-form" novalidate>
+            <h3 id="exit-h">Get the free Starter Kit</h3>
+            <p>Tell us where to send it. We'll WhatsApp and email it to you instantly.</p>
+            <div class="field">
+              <label for="lead-name">Your name</label>
+              <input class="input" id="lead-name" name="name" type="text" autocomplete="name" required aria-describedby="lead-name-err" data-autofocus>
+              <p class="field__err" id="lead-name-err"></p>
+            </div>
+            <div class="field">
+              <label for="lead-wa">WhatsApp number</label>
+              <div class="input-group"><span class="input-group__pre">+91</span><input class="input" id="lead-wa" name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="14" required aria-describedby="lead-wa-err"></div>
+              <p class="field__err" id="lead-wa-err"></p>
+            </div>
+            <div class="field">
+              <label for="lead-email">Email</label>
+              <input class="input" id="lead-email" name="email" type="email" autocomplete="email" required aria-describedby="lead-email-err">
+              <p class="field__err" id="lead-email-err"></p>
+            </div>
+            <button class="btn btn--cta btn--lg btn--block" type="submit">Send me the free kit</button>
+            <p class="form-fine">No spam. Unsubscribe anytime.</p>
+          </form>
+          <div class="form-success" id="lead-success" hidden>
+            <div class="empty-state__ic"><span data-icon="check"></span></div>
+            <h3>It's on its way! 🎉</h3>
+            <p class="text-muted" style="margin-bottom:1.5rem">Check your WhatsApp and inbox in a few minutes.</p>
+            <a class="btn btn--primary" href="courses.html">Browse courses meanwhile</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
