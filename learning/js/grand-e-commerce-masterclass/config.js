@@ -44,8 +44,9 @@ window.SITE_CONFIG = {
     /* One primary conversion: 'Lead' (recommended for free registration)
        or 'CompleteRegistration'. Never both. */
     primaryEvent: "Lead",
-    /* true = tracking stays off (there is no consent banner on this site); only enable tracking if you add one */
-    requireConsent: true, // DPDP: opt-in only; do not set to false
+    /* false = tracking loads for every visitor, with no consent prompt.
+       Keep the privacy notice (learning/legal/privacy-policy.html) in step with this. */
+    requireConsent: false,
     debug: false, // true logs every event to the console
   },
 
