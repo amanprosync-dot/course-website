@@ -1,69 +1,242 @@
 <!doctype html>
 <html lang="en-IN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Thank You for Registering | ProSync Masterclass</title>
-  <!-- Post-payment page: keep it out of search results and the sitemap -->
-  <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#08203F">
-  <link rel="icon" type="image/png" sizes="32x32" href="/learning/assets/grand-e-commerce-masterclass/icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="/learning/assets/grand-e-commerce-masterclass/icons/favicon-192.png">
-  <link rel="apple-touch-icon" href="/learning/assets/grand-e-commerce-masterclass/icons/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/learning/css/grand-e-commerce-masterclass/style.css">
-  <link rel="stylesheet" href="/learning/css/grand-e-commerce-masterclass/responsive.css">
-  <script src="/learning/js/grand-e-commerce-masterclass/config.js" defer></script>
-  <script src="/learning/js/grand-e-commerce-masterclass/tracking.js" defer></script>
-  <script src="/learning/js/grand-e-commerce-masterclass/thank-you.js" defer></script>
-</head>
-<body class="page">
-  <header class="page-header">
-    <div class="container header__inner">
-      <a class="brand" href="/learning/grand-e-commerce-masterclass" aria-label="ProSync Infotech — back to webinar page">
-        <img class="brand__logo" src="/learning/assets/grand-e-commerce-masterclass/images/prosync-logo.png" width="64" height="64" alt="ProSync Ecommerce Education">
-      </a>
-    </div>
-  </header>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Thank You for Registering | ProSync Masterclass</title>
+    <!-- Post-payment page: keep it out of search results and the sitemap -->
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#08203F" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/learning/assets/grand-e-commerce-masterclass/icons/favicon-32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="/learning/assets/grand-e-commerce-masterclass/icons/favicon-192.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="/learning/assets/grand-e-commerce-masterclass/icons/apple-touch-icon.png"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="/learning/css/grand-e-commerce-masterclass/style.css"
+    />
+    <link
+      rel="stylesheet"
+      href="/learning/css/grand-e-commerce-masterclass/responsive.css"
+    />
+    <link
+      rel="stylesheet"
+      href="/learning/css/grand-e-commerce-masterclass/thank-you.css"
+    />
+    <script
+      src="/learning/js/grand-e-commerce-masterclass/config.js"
+      defer
+    ></script>
+    <script
+      src="/learning/js/grand-e-commerce-masterclass/tracking.js"
+      defer
+    ></script>
+    <script
+      src="/learning/js/grand-e-commerce-masterclass/thank-you.js"
+      defer
+    ></script>
+  </head>
+  <body class="page ty-page">
+    <header class="page-header">
+      <div class="container header__inner">
+        <a
+          class="brand"
+          href="/learning/grand-e-commerce-masterclass"
+          aria-label="ProSync Infotech — back to webinar page"
+        >
+          <img
+            class="brand__logo"
+            src="/learning/assets/grand-e-commerce-masterclass/images/prosync-logo.png"
+            width="64"
+            height="64"
+            alt=""
+          />
+          <span class="ty-brand"
+            ><strong>ProSync Infotech</strong
+            ><small>Ecommerce Education</small></span
+          >
+        </a>
+        <nav class="ty-nav" aria-label="Main">
+          <a href="/learning/grand-e-commerce-masterclass">Webinar page</a>
+          <a class="ty-nav__cta" href="mailto:support@prosyncedu.com"
+            >Support</a
+          >
+        </nav>
+      </div>
+    </header>
 
-  <main class="page-main" id="main">
-    <div class="container">
-      <!-- Both views start hidden; thank-you.js shows one only when payment details are in the address -->
-      <noscript><p>Please turn on JavaScript to see your confirmation, or email support@prosyncedu.com.</p></noscript>
-      <article class="legal" id="ty-success" hidden>
-        <h1>Thank you for registering!</h1>
-        <p>Your registration for the <strong>AI-Powered E-Commerce Masterclass</strong> (recorded at the Grand E-Commerce AI Summit 2026) has been received.</p>
-        <p id="ty-ref" hidden>Payment ID: <strong id="ty-payment-id"></strong></p>
+    <main class="page-main" id="main">
+      <div class="container">
+        <!-- Both views start hidden; thank-you.js shows one only when payment details are in the address -->
+        <noscript
+          ><p>
+            Please turn on JavaScript to see your confirmation, or email
+            support@prosyncedu.com.
+          </p></noscript
+        >
+        <article id="ty-success" hidden>
+          <div class="ty-confetti" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
+            ><i></i><i></i><i></i><i></i><i></i>
+          </div>
 
-        <h2>What happens next</h2>
-        <ul>
-          <li>Instamojo sends your payment receipt to the contact details you entered while paying.</li>
-          <li><strong>Your access to the masterclass will be sent by email</strong>, to the email address you entered while paying.</li>
-          <li>Keep your payment ID or receipt handy in case you need help.</li>
-        </ul>
+          <section class="ty-hero">
+            <div class="ty-intro">
+              <p class="ty-badge">&#10003; Registration received</p>
+              <h1>Thank you. <br /><em>You&rsquo;re in!</em></h1>
+              <p class="ty-lead">
+                We&rsquo;re delighted to have you. Your registration for the
+                <strong>AI-Powered E-Commerce Masterclass</strong> has been
+                received.
+              </p>
 
-        <h2>Need help?</h2>
-        <p>Cannot find the access email? Check your spam and promotions folders first. If it is not there, email <a href="mailto:support@prosyncedu.com">support@prosyncedu.com</a> with your payment ID and the email address you used.</p>
-        <p style="margin-top:2rem"><a href="/learning/grand-e-commerce-masterclass">← Back to the webinar page</a></p>
-      </article>
+              <div class="ty-pass">
+                <div class="ty-pass__main">
+                  <small>Masterclass pass</small>
+                  <b>AI-Powered E-Commerce Masterclass</b>
+                  <span>Recorded at the Grand E-Commerce AI Summit 2026</span>
+                </div>
+                <div class="ty-pass__stub" id="ty-ref" hidden>
+                  <small>Payment ID</small>
+                  <strong id="ty-payment-id"></strong>
+                  <button
+                    type="button"
+                    class="ty-copy"
+                    id="ty-copy"
+                    aria-live="polite"
+                  >
+                    Copy ID
+                  </button>
+                </div>
+              </div>
 
-      <article class="legal" id="ty-failed" hidden>
-        <h1>Payment not completed</h1>
-        <p>Instamojo did not report a successful payment, so your registration is not confirmed.</p>
-        <p>If money was deducted, email <a href="mailto:support@prosyncedu.com">support@prosyncedu.com</a> with your transaction details before paying again.</p>
-        <p style="margin-top:2rem">
-          <a class="btn btn--primary" href="https://www.instamojo.com/@ProSync/le7be2aeb01034f25a040112269ba4710/">Try payment again</a>
+              <h2 class="ty-title">What happens next</h2>
+              <ol class="ty-steps">
+                <li>
+                  <strong>Receipt from Instamojo</strong
+                  ><span
+                    >Sent to the contact details you entered while paying.</span
+                  >
+                </li>
+                <li>
+                  <strong>Access by email</strong
+                  ><span
+                    >Your masterclass access will be sent to the email address
+                    you entered while paying.</span
+                  >
+                </li>
+                <li>
+                  <strong>Start learning</strong
+                  ><span
+                    >Keep your payment ID or receipt handy in case you need
+                    help.</span
+                  >
+                </li>
+              </ol>
+
+              <div class="ty-support">
+                <p>
+                  <strong>Can&rsquo;t find the access email?</strong>Check spam
+                  and promotions first. Still not there? Email
+                  <a href="mailto:support@prosyncedu.com"
+                    >support@prosyncedu.com</a
+                  >
+                  with your payment ID and the email address you used.
+                </p>
+                <div class="ty-actions">
+                  <a
+                    class="btn ty-btn-gold"
+                    href="mailto:support@prosyncedu.com"
+                    >Contact support</a
+                  >
+                  <a
+                    class="btn ty-btn-line"
+                    href="/learning/grand-e-commerce-masterclass"
+                    >Back to webinar page</a
+                  >
+                </div>
+              </div>
+            </div>
+
+            <figure class="ty-photo">
+              <img
+                src="/learning/assets/grand-e-commerce-masterclass/images/amar-headshot.png"
+                width="1024"
+                height="1536"
+                alt="Amar Bedi speaking at the Grand E-Commerce AI Summit 2026"
+              />
+              <figcaption>
+                <p>See you inside!</p>
+                <strong>Amar Bedi</strong>
+                <small>Founder &amp; CEO, ProSync Infotech</small>
+              </figcaption>
+            </figure>
+          </section>
+        </article>
+
+        <article class="ty-card ty-card--solo" id="ty-failed" hidden>
+          <div class="ty-body">
+            <div class="ty-mark ty-mark--warn" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 6v8M12 18h.01" /></svg>
+            </div>
+            <p class="ty-kicker">Almost there</p>
+            <h1>Payment not completed</h1>
+            <p class="ty-lead">
+              Instamojo did not report a successful payment, so your
+              registration is not confirmed.
+            </p>
+            <div class="ty-help" style="margin-top: 24px">
+              If money was deducted, email
+              <a href="mailto:support@prosyncedu.com">support@prosyncedu.com</a>
+              with your transaction details before paying again.
+            </div>
+            <div class="ty-actions">
+              <a
+                class="btn btn--primary"
+                href="https://imjo.in/QmaQyz"
+                >Try payment again</a
+              >
+              <a
+                class="btn btn--ghost"
+                href="/learning/grand-e-commerce-masterclass"
+                >Back to webinar page</a
+              >
+            </div>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <footer class="ty-foot">
+      <div class="container">
+        <p>
+          © 2026 ProSync Infotech Pvt. Ltd. ·
+          <a href="/learning/legal/privacy-policy.html">Privacy</a> ·
+          <a href="/learning/legal/terms.html">Terms</a> ·
+          <a href="/learning/legal/refund-policy.html">Refunds</a>
         </p>
-      </article>
-    </div>
-  </main>
-
-  <footer class="site-footer" style="padding-top:28px">
-    <div class="container footer__base" style="margin-top:0;border:0;padding-top:0">
-      <p>© 2026 ProSync Infotech Pvt. Ltd. · <a href="/learning/legal/privacy-policy.html">Privacy</a> · <a href="/learning/legal/terms.html">Terms</a> · <a href="/learning/legal/refund-policy.html">Refunds</a></p>
-    </div>
-  </footer>
-</body>
+      </div>
+    </footer>
+  </body>
 </html>

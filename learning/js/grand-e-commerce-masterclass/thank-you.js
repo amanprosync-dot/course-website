@@ -12,6 +12,16 @@
   var status = (params.get("payment_status") || "").toLowerCase();
   var byId = function (id) { return document.getElementById(id); };
 
+  /* "Copy ID" button on the payment ticket */
+  byId("ty-copy").addEventListener("click", function () {
+    var btn = this;
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(byId("ty-payment-id").textContent).then(function () {
+      btn.textContent = "Copied ✓";
+      setTimeout(function () { btn.textContent = "Copy ID"; }, 2000);
+    });
+  });
+
   /* Local preview only (never true on the live site): show the page for editing */
   if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && !paymentId && !status) {
     byId("ty-success").hidden = false;

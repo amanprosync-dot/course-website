@@ -23,7 +23,7 @@ window.SITE_CONFIG = {
     priceLabel: "₹1995 /-", // current fee — REPLACE with the real fee
     /* Registration happens on Instamojo; every Register button links here. */
     registerUrl:
-      "https://www.instamojo.com/@ProSync/le7be2aeb01034f25a040112269ba4710/",
+      "https://imjo.in/QmaQyz",
   },
 
   /* Sticky countdown bar at the bottom of the page.
