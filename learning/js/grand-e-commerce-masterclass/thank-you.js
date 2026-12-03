@@ -43,23 +43,33 @@
   byId("ty-payment-id").textContent = paymentId;
   byId("ty-ref").hidden = false;
 
-  /* Purchase: only once per payment */
+  /* Purchase: only once per payment. The Pixel arrives through GTM a moment after
+     the page loads, so wait (up to 10 seconds) until fbq exists before sending. */
   if (!window.Tracking || !window.Tracking.hasConsent()) return;
   var key = "ps_purchase_" + paymentId;
-  try {
-    if (localStorage.getItem(key)) return;
-    localStorage.setItem(key, "1");
-  } catch (e) {}
-
   var price = (CFG.webinar && CFG.webinar.priceLabel) || "";
-  window.Tracking.track(
-    "Purchase",
-    {
-      value: parseInt(price.replace(/[^\d]/g, ""), 10) || 0,
-      currency: "INR",
-      content_name: CFG.webinar && CFG.webinar.title,
-      transaction_id: paymentId,
-    },
-    paymentId,
-  );
+  var tries = 0;
+
+  (function sendPurchase() {
+    if (!window.fbq && tries++ < 40) {
+      setTimeout(sendPurchase, 250);
+      return;
+    }
+    try {
+      if (localStorage.getItem(key)) return;
+      /* If the Pixel never loaded (e.g. blocked), leave it unmarked so a reload retries */
+      if (window.fbq) localStorage.setItem(key, "1");
+    } catch (e) {}
+
+    window.Tracking.track(
+      "Purchase",
+      {
+        value: parseInt(price.replace(/[^\d]/g, ""), 10) || 0,
+        currency: "INR",
+        content_name: CFG.webinar && CFG.webinar.title,
+        transaction_id: paymentId,
+      },
+      paymentId,
+    );
+  })();
 })();
