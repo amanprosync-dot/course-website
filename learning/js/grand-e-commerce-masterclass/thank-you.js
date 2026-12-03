@@ -12,6 +12,12 @@
   var status = (params.get("payment_status") || "").toLowerCase();
   var byId = function (id) { return document.getElementById(id); };
 
+  /* Local preview only (never true on the live site): show the page for editing */
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && !paymentId && !status) {
+    byId("ty-success").hidden = false;
+    return;
+  }
+
   /* Opened directly (no payment details from Instamojo): back to the webinar page */
   if (!paymentId || !status) {
     location.replace("/learning/grand-e-commerce-masterclass");
