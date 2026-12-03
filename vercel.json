@@ -1,6 +1,16 @@
 {
   "redirects": [
     {
+      "source": "/learning/grand-e-commerce-masterclass-thank-you.html",
+      "destination": "/learning/grand-e-commerce-masterclass-thank-you",
+      "permanent": true
+    },
+    {
+      "source": "/learning/grand-e-commerce-masterclass-thank-you/",
+      "destination": "/learning/grand-e-commerce-masterclass-thank-you",
+      "permanent": true
+    },
+    {
       "source": "/learning/grand-e-commerce-masterclass.html",
       "destination": "/learning/grand-e-commerce-masterclass",
       "permanent": true
@@ -12,6 +22,10 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/learning/grand-e-commerce-masterclass-thank-you",
+      "destination": "/learning/grand-e-commerce-masterclass-thank-you.html"
+    },
     {
       "source": "/learning/grand-e-commerce-masterclass",
       "destination": "/learning/grand-e-commerce-masterclass.html"

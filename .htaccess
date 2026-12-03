@@ -9,3 +9,9 @@ RewriteCond %{THE_REQUEST} \s/learning/grand-e-commerce-masterclass\.html[\s?]
 RewriteRule ^learning/grand-e-commerce-masterclass\.html$ /learning/grand-e-commerce-masterclass [R=301,L]
 
 RewriteRule ^learning/grand-e-commerce-masterclass/?$ /learning/grand-e-commerce-masterclass.html [L]
+
+# Same for the post-payment thank-you page
+RewriteCond %{THE_REQUEST} \s/learning/grand-e-commerce-masterclass-thank-you\.html[\s?]
+RewriteRule ^learning/grand-e-commerce-masterclass-thank-you\.html$ /learning/grand-e-commerce-masterclass-thank-you [R=301,L]
+
+RewriteRule ^learning/grand-e-commerce-masterclass-thank-you/?$ /learning/grand-e-commerce-masterclass-thank-you.html [L]
