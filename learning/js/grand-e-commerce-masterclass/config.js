@@ -40,7 +40,7 @@ window.SITE_CONFIG = {
   tracking: {
     metaPixelId: "YOUR_META_PIXEL_ID", // REPLACE (digits only)
     ga4Id: "G-XXXXXXXXXX", // REPLACE or leave as-is to disable
-    gtmId: "", // optional, e.g. 'GTM-XXXXXXX'
+    gtmId: "GTM-54K5ZDR9",
     /* One primary conversion: 'Lead' (recommended for free registration)
        or 'CompleteRegistration'. Never both. */
     primaryEvent: "Lead",
